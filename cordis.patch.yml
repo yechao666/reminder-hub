@@ -1,0 +1,4 @@
+- insert:
+    - id: reminder-hub
+      name: '@local/reminder-hub'
+      config: {}

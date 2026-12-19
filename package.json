@@ -1,0 +1,38 @@
+{
+  "name": "@local/reminder-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Adds a reminder bell under the composer: pick a saved reminder phrase to inject it into the conversation immediately, manage the phrase list, and set a periodic reminder that injects a reminder every n minutes.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-connection"
+      ]
+    }
+  }
+}
